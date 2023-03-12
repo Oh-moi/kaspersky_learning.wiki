@@ -369,7 +369,7 @@ Connection: close
 ]
 ```
 
-**Позитивный сценарий 3 (запрос на обновление)**
+**Позитивный сценарий 4 (запрос на обновление)**
 
 1. Инициализация (получение данных от сервера обновлений)
 ```
@@ -437,17 +437,64 @@ Connection: close
   }
 ]
 ```
+**Позитивный сценарий 5 (предоставление неверного пароля)**
+1.  Запрос идентификации и аутентификации, запрос на действие: запрос алертов. 
+```
+### GOOD REQUEST FOR GET ALERT
+POST http://localhost:5005/auth_and_action HTTP/1.1
+content-type: application/json
+
+{
+    "login": "Mary", 
+    "password": "mary_pass!@#$%^&",
+    "action": "get_alert"
+}
+```
+
+Получение токена сессии (id)
+
+```
+HTTP/1.1 200 OK
+Server: Werkzeug/2.2.3 Python/3.10.6
+Date: Sun, 12 Mar 2023 11:37:26 GMT
+Content-Type: application/json
+Content-Length: 97
+Connection: close
+
+{
+  "id": "97863be2-c58a-4e8c-9488-0e23fcf71a15",
+  "operation": "new user`s request received"
+}
+```
 
 
+Запрос результата по предыдущему запросу
 
+```
+### GET ACTION RESULT 
+GET http://localhost:7003/get HTTP/1.1
+auth: 97863be2-c58a-4e8c-9488-0e23fcf71a15
+```
 
+2. Получение результата запроса (Аутентификация не пройдена)
 
+```
+HTTP/1.1 200 OK
+Server: Werkzeug/2.2.3 Python/3.10.6
+Date: Sun, 12 Mar 2023 11:37:48 GMT
+Content-Type: application/json
+Content-Length: 152
+Connection: close
 
-
-
-
-
-
+[
+  {
+    "action": "get_alert",
+    "event": "failure Ident & Auth",
+    "role": "none",
+    "source_id": "97863be2-c58a-4e8c-9488-0e23fcf71a15"
+  }
+]
+```
 
 
 
