@@ -59,7 +59,7 @@
 | **Доработанная схема архитектуры**  | <img src="https://github.com/Oh-moi/kaspersky_learning/blob/main/ARC.png?raw=true" width="1000"> | 
 
 
-
+Реализация [https://github.com/Oh-moi/secure-update/tree/my_kumo_without_container](https://github.com/Oh-moi/secure-update/tree/my_kumo_without_container)
 
 
 ## Неприемлемые события или сценарии в отношении ценностей продукта
