@@ -54,9 +54,15 @@
 
 Подсистема FIA для идентификации и аутентификации.
 
-Подсистема FDP для проверки доступа.
+Подсистема FDP для проверки доступа .
+
+Проект архитектуры
 
 ![](http://www.plantuml.com/plantuml/png/jLNDIW9H5DxVfpZeHXVs00w4WGJjt8SBquj8qnZZI4K4clqi38He5M54Bw23GoCszWhVVQFkOG8Zp9j3RYwUd_Dzt_qyt2cql8hhjOziuSggLt7gjYGyuXLF6DAv86gtPBNIahIFPymnKLs4ggik4U0T8zejbihcfhqTSnCccAa1mLTz-5oFSoD4Y5HVNVyTOOun8dtwcEbAf7i6PN4XH9wdTCiTti3L4KzodASKxcDIKZrrYq1N665A23Nx5UQgmnJgHiTXYdAvxHLNfRJTS6JUbJMBVsmTDEsQvSbJZrCaLWocyA33AQVXisx2nrB9WvKQYgLa6dYGSHFukn4-mqOa8JNSWiLay890TU3pIQgxj5L3XLa3_nf06p4zWo76lBggXqcyFZo88FiFfjTTAPqVj75I2FDhGEdZXdDeVSbVY1R6roR1gCd7f91cgmouQwtQcRJjvecrCF-RvGl0N_zo0q11EZNz4VW4)
+
+Реалиазация
+![](https://github.com/Oh-moi/kaspersky_learning.wiki/index.png)
+
 
 ## Неприемлемые события или сценарии в отношении ценностей продукта
 
@@ -80,10 +86,103 @@
 1. Предоставление доступа пользователю: пользователь посмотрел данные.
 1. Доступ завершен.
 
+
+Позитивный сценарий 1
+1. Инициализация (включение оборудования и КУМО).
+
+``POST http://localhost:5003/ingest HTTP/1.1
+content-type: application/json
+
+[
+    {
+        "param_name": "temperature",
+        "param_units": "C",
+        "param_value": 25
+    },
+        {
+        "param_name": "units_per_hour",
+        "param_units": "Units",
+        "param_value": 1200
+    },
+        {
+        "param_name": "working_machines_per_hour",
+        "param_units": "Machines",
+        "param_value": 9
+    },
+        {
+        "param_name": "conveyor",
+        "param_units": "Boolean",
+        "param_value": 0
+    }
+]``
+
+1. Успешные Идентификация и аутентификация пользователя.
+
+``
+POST http://localhost:5005/auth_and_action HTTP/1.1
+content-type: application/json
+
+{
+    "login": "Mary", 
+    "password": "mary_pass",
+    "action": "get_alert"
+}``
+
+1. Предоставление доступа пользователю: пользователь посмотрел данные.
+
+``
+GET http://localhost:7003/get HTTP/1.1
+auth: 44f2d13c-2bcf-4549-ba52-d9031c1d7539 #your returned id``
+
+1. Доступ завершен.
+
 Позитивный сценарий 2
 1. Инициализация (включение оборудования и КУМО).
+
+``POST http://localhost:5003/ingest HTTP/1.1
+content-type: application/json
+
+[
+    {
+        "param_name": "temperature",
+        "param_units": "C",
+        "param_value": 25
+    },
+        {
+        "param_name": "units_per_hour",
+        "param_units": "Units",
+        "param_value": 1200
+    },
+        {
+        "param_name": "working_machines_per_hour",
+        "param_units": "Machines",
+        "param_value": 9
+    },
+        {
+        "param_name": "conveyor",
+        "param_units": "Boolean",
+        "param_value": 0
+    }
+]``
+
 1. Успешные Идентификация и аутентификация администратора.
+
+``POST http://localhost:5005/auth_and_action HTTP/1.1
+content-type: application/json
+
+{
+    "login": "Mary", 
+    "password": "mary_pass",
+    "action": "update"
+}``
+
 1. Предоставление доступа пользователю: администратор обновил КУМО.
+
+``
+GET http://localhost:7003/get HTTP/1.1
+auth: 44f2d13c-2bcf-4549-ba52-d9031c1d7539 #your returned id``
+
+
 1. Доступ завершен.
 
 ## Роли пользователей
